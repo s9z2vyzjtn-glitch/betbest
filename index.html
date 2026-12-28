@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang=“en”>
+<head>
+<meta charset=“UTF-8”>
+<meta name=“viewport” content=“width=device-width, initial-scale=1”>
+<title>BetBest Sports Centre</title>
+
+<style>
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
+}
+
+body {
+  background:#f1f5f9;
+  color:#172b42;
+}
+
+header {
+  background:#10243b;
+  color:white;
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  font-size:26px;
+  font-weight:bold;
+  color:#42b7ff;
+}
+
+nav {
+  background:#193651;
+  padding:12px;
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+}
+
+button {
+  cursor:pointer;
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  font-weight:bold;
+}
+
+nav button {
+  background:#294c6b;
+  color:white;
+  white-space:nowrap;
+}
+
+.primary {
+  background:#128de0;
+  color:white;
+}
+
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:20px;
+}
+
+.hero {
+  background:linear-gradient(120deg,#10243b,#1266a2);
+  color:white;
+  padding:30px;
+  border-radius:16px;
+  margin-bottom:20px;
+}
+
+.hero h1 {
+  margin:12px 0;
+}
+
+.page {
+  display:none;
+}
+
+.page.active {
+  display:block;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:20px 0;
+}
+
+.card {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 3px 12px #dce4ec;
+  margin-bottom:15px;
+}
+
+.card h2 {
+  color:#138ddd;
+  margin:10px 0;
+}
+
+.sports-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.sport {
+  text-align:center;
+  cursor:pointer;
+  background:white;
+  padding:20px;
+  border-radius:12px;
+}
+
+.sport span {
+  font-size:32px;
+}
+
+.match {
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  margin-bottom:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.match p {
+  color:#74869a;
+  margin-top:6px;
+  font-size:13px;
+}
+
+.tag {
+  font-size:11px;
+  color:#138ddd;
+  font-weight:bold;
+}
+
+.table-wrap {
+  overflow-x:auto;
+  background:white;
+  border-radius:12px;
+  margin-top:15px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:500px;
+}
+
+th,td {
+  padding:15px;
+  text-align:left;
+  border-bottom:1px solid #e7edf3;
+}
+
+th {
+  background:#eaf4fc;
+}
+
+input,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #d4dce5;
+  border-radius:8px;
+  margin:10px 0;
+}
+
+.login-box {
+  max-width:400px;
+  background:white;
+  margin:40px auto;
+  padding:25px;
+  border-radius:15px;
+}
+
+.full {
+  width:100%;
+}
+
+footer {
+  background:#10243b;
+  color:white;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+}
+
+@media(max-width:650px) {
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .sports-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .match {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class=“logo”>BETBEST</div>
+  <button class=“primary” onclick=“show(‘login’)”>
+    Login
+  </button>
+</header>
+
+<nav>
+  <button onclick=“show(‘home’)”>Home</button>
+  <button onclick=“show(‘nba’)”>NBA</button>
+  <button onclick=“show(‘wnba’)”>WNBA</button>
+  <button onclick=“show(‘nhl’)”>NHL</button>
+  <button onclick=“show(‘nfl’)”>NFL</button>
+  <button onclick=“show(‘soccer’)”>Soccer</button>
+  <button onclick=“show(‘players’)”>Player Centre</button>
+  <button onclick=“show(‘teams’)”>Team Centre</button>
+  <button onclick=“show(‘dashboard’)”>Dashboard</button>
+  <button onclick=“show(‘admin’)”>Admin</button>
+</nav>
+
+<main class=“container”>
+
+<!— HOME —>
+
+<section id=“home” class=“page active”>
+
+<div class=“hero”>
+  <h1>Welcome to BetBest</h1>
+  <p>Your complete sports information and virtual prediction centre.</p>
+</div>
+
+<div class=“grid”>
+  <div class=“card”>
+    <p>Sports Categories</p>
+    <h2>05</h2>
+  </div>
+
+  <div class=“card”>
+    <p>Sample Fixtures</p>
+    <h2>15</h2>
+  </div>
+
+  <div class=“card”>
+    <p>Virtual Points</p>
+    <h2 id=“homePoints”>1000</h2>
+  </div>
+</div>
+
+<h2>Sports Categories</h2>
+
+<div class=“sports-grid”>
+  <div class=“sport” onclick=“show(‘nba’)”>
+    <span>🏀</span><h3>NBA</h3>
+  </div>
+<div class=“sport” onclick=“show(‘wnba’)”>
+    <span>🏀</span><h3>WNBA</h3>
+  </div>
+
+  <div class=“sport” onclick=“show(‘nhl’)”>
+    <span>🏒</span><h3>NHL</h3>
+  </div>
+
+  <div class=“sport” onclick=“show(‘nfl’)”>
+    <span>🏈</span><h3>NFL</h3>
+  </div>
+
+  <div class=“sport” onclick=“show(‘soccer’)”>
+    <span>⚽</span><h3>Soccer</h3>
+  </div>
+</div>
+
+<h2 style=“margin:25px 0”>Featured Fixtures</h2>
+<div id=“featured”></div>
+
+</section>
+
+<!— LEAGUE PAGES —>
+
+<section id=“nba” class=“page”>
+  <div class=“hero”>
+    <h1>🏀 NBA Centre</h1>
+    <p>Basketball fixtures and player statistics.</p>
+  </div>
+  <div id=“nbaGames”></div>
+</section>
+
+<section id=“wnba” class=“page”>
+  <div class=“hero”>
+    <h1>🏀 WNBA Centre</h1>
+    <p>Women’s basketball information.</p>
+  </div>
+  <div id=“wnbaGames”></div>
+</section>
+
+<section id=“nhl” class=“page”>
+  <div class=“hero”>
+    <h1>🏒 NHL Centre</h1>
+    <p>Hockey fixtures and player statistics.</p>
+  </div>
+  <div id=“nhlGames”></div>
+</section>
+
+<section id=“nfl” class=“page”>
+  <div class=“hero”>
+    <h1>🏈 NFL Centre</h1>
+    <p>American football statistics.</p>
+  </div>
+  <div id=“nflGames”></div>
+</section>
+
+<section id=“soccer” class=“page”>
+  <div class=“hero”>
+    <h1>⚽ Soccer Centre</h1>
+    <p>Football fixtures and statistics.</p>
+  </div>
+  <div id=“soccerGames”></div>
+</section>
+
+<!— PLAYER CENTRE —>
+
+<section id=“players” class=“page”>
+
+<div class=“hero”>
+  <h1>Player Statistics Centre</h1>
+  <p>Explore sample player performance information.</p>
+</div>
+
+<select id=“playerLeague” onchange=“renderPlayers()”>
+  <option value=“NBA”>NBA</option>
+  <option value=“WNBA”>WNBA</option>
+  <option value=“NHL”>NHL</option>
+  <option value=“NFL”>NFL</option>
+  <option value=“Soccer”>Soccer</option>
+</select>
+
+<div class=“table-wrap”>
+<table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Team</th>
+<th>Statistic</th>
+<th>Sample Value</th>
+</tr>
+</thead>
+<tbody id=“playerTable”></tbody>
+</table>
+</div>
+
+</section>
+
+<!— TEAM CENTRE —>
+
+<section id=“teams” class=“page”>
+
+<div class=“hero”>
+  <h1>Team Statistics</h1>
+  <p>Explore example team information.</p>
+</div>
+
+<div class=“card”>
+  <h3>Team Information</h3>
+  <p>League, team name, player roster and performance.</p>
+</div>
+
+<div class=“table-wrap”>
+<table>
+<thead>
+<tr>
+<th>League</th>
+<th>Team</th>
+<th>Sample Status</th>
+</tr>
+</thead>
+<tbody id=“teamTable”></tbody>
+</table>
+</div>
+
+</section>
+
+<!— LOGIN —>
+
+<section id=“login” class=“page”>
+
+<div class=“login-box”>
+  <h2>BetBest Login</h2>
+
+  <input id=“username” placeholder=“Username”>
+  <input id=“password” type=“password” placeholder=“Password”>
+
+  <button class=“primary full” onclick=“login()”>
+    Login
+  </button>
+
+  <p id=“loginMessage”></p>
+
+  <p style=“margin-top:15px”>
+    Demo username: demo<br>
+    Demo password: demo123
+  </p>
+</div>
+
+</section>
+
+<!— DASHBOARD —>
+
+<section id=“dashboard” class=“page”>
+
+<div class=“hero”>
+  <h1>My Dashboard</h1>
+  <p id=“welcome”>Welcome to BetBest.</p>
+</div>
+
+<div class=“grid”>
+  <div class=“card”>
+    <p>Virtual Points</p>
+    <h2 id=“points”>1000</h2>
+  </div>
+
+  <div class=“card”>
+    <p>Predictions Made</p>
+    <h2 id=“predictionCount”>0</h2>
+  </div>
+
+  <div class=“card”>
+    <p>Account</p>
+    <h2>Demo</h2>
+  </div>
+</div>
+
+<h2>Prediction History</h2>
+
+<div class=“card” id=“history”>
+  No predictions recorded.
+</div>
+
+<button class=“primary” onclick=“logout()”>Logout</button>
+
+</section>
+
+<!— ADMIN —>
+
+<section id=“admin” class=“page”>
+
+<div class=“hero”>
+  <h1>BetBest Admin Centre</h1>
+  <p>Sample management dashboard.</p>
+</div>
+
+<div class=“grid”>
+  <div class=“card”>
+    <p>Sports</p><h2>05</h2>
+  </div>
+  <div class=“card”>
+    <p>Sample Players</p><h2 id=“playerCount”>10</h2>
+  </div>
+  <div class=“card”>
+    <p>Sample Fixtures</p><h2>15</h2>
+  </div>
+</div>
+
+<div class=“card”>
+  <h3>Platform information</h3>
+  <p>All player statistics and fixtures in this demo are illustrative.</p>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+  <h2>BETBEST</h2>
+  <p>Sports information and virtual predictions.</p>
+  <p>© 2026 BetBest Demo</p>
+</footer>
+<script>
+
+// SAMPLE FIXTURES
+
+const leagues = {
+ NBA:[
+  [“Lakers”,”Celtics”],
+  [“Warriors”,”Bulls”],
+  [“Knicks”,”Heat”]
+ ],
+ WNBA:[
+  [“Aces”,”Liberty”],
+  [“Fever”,”Storm”],
+  [“Sky”,”Mercury”]
+ ],
+ NHL:[
+  [“Maple Leafs”,”Bruins”],
+  [“Rangers”,”Panthers”],
+  [“Oilers”,”Avalanche”]
+ ],
+ NFL:[
+  [“Chiefs”,”Bills”],
+  [“Cowboys”,”Eagles”],
+  [“Dolphins”,”Ravens”]
+ ],
+ Soccer:[
+  [“Arsenal”,”Chelsea”],
+  [“Barcelona”,”Real Madrid”],
+  [“Liverpool”,”Manchester City”]
+ ]
+};
+
+// SAMPLE PLAYER STATISTICS
+
+const playerData = {
+ NBA:[
+  [“Stephen Curry”,”Warriors”,”Points”,”Sample: 28”],
+  [“LeBron James”,”Lakers”,”Rebounds”,”Sample: 7”],
+  [“Jayson Tatum”,”Celtics”,”Assists”,”Sample: 5”]
+ ],
+ WNBA:[
+  [“A’ja Wilson”,”Aces”,”Points”,”Sample: 25”],
+  [“Caitlin Clark”,”Fever”,”Assists”,”Sample: 8”],
+  [“Breanna Stewart”,”Liberty”,”Rebounds”,”Sample: 9”]
+ ],
+ NHL:[
+  [“Connor McDavid”,”Oilers”,”Goals”,”Sample: 1”],
+  [“Auston Matthews”,”Maple Leafs”,”Goals”,”Sample: 2”],
+  [“Igor Shesterkin”,”Rangers”,”Saves”,”Sample: 30”]
+ ],
+ NFL:[
+  [“Patrick Mahomes”,”Chiefs”,”Passing yards”,”Sample: 280”],
+  [“Josh Allen”,”Bills”,”Rushing yards”,”Sample: 45”],
+  [“Travis Kelce”,”Chiefs”,”Receptions”,”Sample: 6”]
+ ],
+ Soccer:[
+  [“Mohamed Salah”,”Liverpool”,”Goals”,”Sample: 1”],
+  [“Erling Haaland”,”Manchester City”,”Shots”,”Sample: 4”],
+  [“Kevin De Bruyne”,”Manchester City”,”Assists”,”Sample: 2”]
+ ]
+};
+
+let points = 1000;
+let predictions = 0;
+let history = [];
+
+function show(id) {
+  document.querySelectorAll(“.page”).forEach(p=>{
+    p.classList.remove(“active”);
+  });
+
+  document.getElementById(id).classList.add(“active”);
+
+  window.scrollTo(0,0);
+
+  if(id===“players”) renderPlayers();
+}
+
+function renderGames() {
+
+  const ids = {
+    NBA:”nbaGames”,
+    WNBA:”wnbaGames”,
+    NHL:”nhlGames”,
+    NFL:”nflGames”,
+    Soccer:”soccerGames”
+  };
+
+  let featured = document.getElementById(“featured”);
+
+  Object.keys(leagues).forEach(league=>{
+
+    leagues[league].forEach(game=>{
+
+      const [home,away] = game;
+
+      const html = `
+      <div class=“match”>
+        <div>
+          <span class=“tag”>${league} • SAMPLE FIXTURE</span>
+          <h3>${home} vs ${away}</h3>
+          <p>Illustrative fixture • No live schedule</p>
+        </div>
+        <button class=“primary”
+          onclick=“makePrediction(‘${league}’,
+          ‘${home}’,’${away}’)”>
+          Virtual Prediction
+        </button>
+      </div>`;
+
+      document.getElementById(ids[league]).innerHTML += html;
+
+      featured.innerHTML += html;
+    });
+
+  });
+}
+
+function renderPlayers() {
+
+  const league = document.getElementById(“playerLeague”).value;
+
+  const tbody = document.getElementById(“playerTable”);
+
+  tbody.innerHTML = playerData[league].map(p=>`
+    <tr>
+      <td>${p[0]}</td>
+      <td>${p[1]}</td>
+      <td>${p[2]}</td>
+      <td>${p[3]}</td>
+    </tr>
+  `).join(“”);
+}
+
+function renderTeams() {
+
+  let rows = “”;
+
+  Object.keys(leagues).forEach(league=>{
+    leagues[league].forEach(game=>{
+      rows += `
+      <tr>
+        <td>${league}</td>
+        <td>${game[0]}</td>
+        <td>Sample data</td>
+      </tr>
+      <tr>
+        <td>${league}</td>
+        <td>${game[1]}</td>
+        <td>Sample data</td>
+      </tr>`;
+    });
+  });
+
+  document.getElementById(“teamTable”).innerHTML = rows;
+}
+
+function makePrediction(league,home,away) {
+
+  if(!localStorage.getItem(“betbestUser”)) {
+    alert(“Please login first.”);
+    show(“login”);
+    return;
+  }
+
+  const choice = prompt(
+    “Virtual prediction:\n1. “+home+
+    “\n2. Draw\n3. “+away
+  );
+
+  if(![“1”,”2”,”3”].includes(choice)) return;
+
+  const answer = choice===“1” ? home :
+                 choice===“2” ? “Draw” : away;
+
+  predictions++;
+
+  history.push({
+    league:league,
+    game:home+” vs “+away,
+    answer:answer
+  });
+
+  updateDashboard();
+
+  alert(“Virtual prediction recorded!”);
+}
+
+function login() {
+
+  const user = document.getElementById(“username”).value;
+  const pass = document.getElementById(“password”).value;
+
+  if(user===“demo” && pass===“demo123”) {
+
+    localStorage.
+setItem(“betbestUser”,user);
+document.getElementById(“welcome”).innerText =
+      “Welcome, “+user+”!”;
+
+    show(“dashboard”);
+
+  } else {
+
+    document.getElementById(“loginMessage”).innerText =
+      “Incorrect demo login details.”;
+
+  }
+}
+
+function logout() {
+  localStorage.removeItem(“betbestUser”);
+  show(“home”);
+}
+
+function updateDashboard() {
+
+  document.getElementById(“points”).innerText=points;
+  document.getElementById(“homePoints”).innerText=points;
+
+  document.getElementById(“predictionCount”).innerText=
+    predictions;
+
+  document.getElementById(“history”).innerHTML=
+    history.length ?
+    history.map(item=>`
+      <div style=“padding:12px;border-bottom:1px solid #eee”>
+        <b>${item.league}</b><br>
+        ${item.game}<br>
+        Prediction: ${item.answer}
+      </div>
+    `).join(“”) : “No predictions recorded.”;
+}
+
+renderGames();
+renderPlayers();
+renderTeams();
+
+document.getElementById(“playerCount”).innerText =
+  Object.values(playerData).reduce((n,items)=>n+items.length,0);
+
+</script>
+
+</body>
+</html>
